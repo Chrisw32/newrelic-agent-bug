@@ -1,0 +1,12 @@
+services:
+  newrelictestapi:
+    image: ${DOCKER_REGISTRY-}newrelictestapi
+    build:
+      context: NewRelicTestApi
+      dockerfile: Dockerfile
+      args:
+        NEW_RELIC_LICENSE_KEY: "${LICENCE_KEY}"
+    ports:
+      - "5300:8080"
+      - "5301:8081"
+    
