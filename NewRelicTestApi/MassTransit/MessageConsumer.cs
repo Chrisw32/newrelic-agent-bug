@@ -23,6 +23,8 @@ public class MessageConsumer : IConsumer<Message>
     [Transaction]
     public Task Consume(ConsumeContext<Message> context)
     {
+
+        NewRelic.Api.Agent.NewRelic.SetTransactionName("Consume","MessageConsumer");
         _logger.LogInformation("Received Text: {Text}", context.Message.Text);
 
         return Task.CompletedTask;

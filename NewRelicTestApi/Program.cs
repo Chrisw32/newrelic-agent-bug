@@ -33,6 +33,7 @@ public class Program
 
                 x.UsingAzureServiceBus((context, cfg) =>
                 {
+                    cfg.UseNewRelicTagReceiveFilter();
                     cfg.Host(settings.AzureServiceBusConnectionString);
 
                     cfg.Message<Message>(x => x.SetEntityName(settings.ServiceBusTopic));
